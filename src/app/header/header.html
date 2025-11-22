@@ -1,0 +1,22 @@
+<header class="site-header">
+  <nav class="nav container" aria-label="Navegación principal">
+    <a class="brand" href="#hero">
+      <span class="brand__logo" aria-hidden="true">☕</span>
+      <span class="brand__text">
+        <span class="brand__name">Evocation Coffe</span>
+        <span class="brand__tagline">100% Café Colombiano</span>
+      </span>
+    </a>
+
+    <button class="nav__toggle" (click)="toggleMenu()" aria-label="Abrir menú"
+            aria-controls="navList" [attr.aria-expanded]="isMenuOpen">☰</button>
+
+    <ul class="nav__list" id="navList" [class.is-open]="isMenuOpen">
+      <li><a (click)="tabSelect.emit('domicilios')" href="#tabs">Domicilios</a></li>
+      <li><a (click)="tabSelect.emit('promociones')" href="#tabs">Promociones</a></li>
+      <li><a (click)="tabSelect.emit('historia')" href="#tabs">Quiénes somos</a></li>
+      <li><a (click)="tabSelect.emit('ubicacion')" href="#tabs">Ubicación</a></li>
+      <li><a (click)="tabSelect.emit('contacto')" href="#tabs" class="btn btn-primary">Contacto</a></li>
+    </ul>
+  </nav>
+</header>

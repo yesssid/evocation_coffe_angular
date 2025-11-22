@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --coffee-900: #3b1c10;
+  --coffee-800: #4d2514;
+  --coffee-700: #6a3b1e;
+  --coffee-500: #b86b3b;
+  --coffee-300: #e2b07e;
+  --cream-50: #fffaf3;
+  --cream-100: #f7eee3;
+  --accent: #ff8a3d;
+  --accent-dark: #d4661f;
+  --accent-soft: #ffe2c9;
+  --border-soft: rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --radius-lg: 1.25rem;
+  --radius-md: 0.9rem;
+  --radius-pill: 999px;
+  --transition-fast: 0.2s ease-out;
+  --max-width: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--coffee-900);
+  background: radial-gradient(circle at top left, #fceedd 0, #fff 45%, #fff 100%);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  font-family: "Cooper Black", "CooperBlack", "Poppins", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section__title {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.section__lead {
+  margin: 0 0 1.5rem;
+  font-size: 0.98rem;
+  color: var(--coffee-700);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 0;
+  }
+}

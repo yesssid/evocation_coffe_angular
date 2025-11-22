@@ -1,0 +1,190 @@
+<section id="tabs" class="section">
+  <div class="container">
+    <div class="tabs tabs--hidden" role="tablist" aria-label="Secciones">
+      <button (click)="selectTab('domicilios')" [class.is-active]="activeTab === 'domicilios'" role="tab" [attr.aria-selected]="activeTab === 'domicilios'"
+              aria-controls="panel-domicilios" id="tab-domicilios">Domicilios</button>
+      <button (click)="selectTab('promociones')" [class.is-active]="activeTab === 'promociones'" role="tab" [attr.aria-selected]="activeTab === 'promociones'"
+              aria-controls="panel-promociones" id="tab-promociones">Promociones</button>
+      <button (click)="selectTab('historia')" [class.is-active]="activeTab === 'historia'" role="tab" [attr.aria-selected]="activeTab === 'historia'"
+              aria-controls="panel-historia" id="tab-historia">Quiénes somos</button>
+      <button (click)="selectTab('ubicacion')" [class.is-active]="activeTab === 'ubicacion'" role="tab" [attr.aria-selected]="activeTab === 'ubicacion'"
+              aria-controls="panel-ubicacion" id="tab-ubicacion">Ubicación</button>
+      <button (click)="selectTab('contacto')" [class.is-active]="activeTab === 'contacto'" role="tab" [attr.aria-selected]="activeTab === 'contacto'"
+              aria-controls="panel-contacto" id="tab-contacto">Contacto</button>
+    </div>
+
+    <div class="tab-panels">
+      <div class="tab-panel" [hidden]="activeTab !== 'domicilios'" id="panel-domicilios" role="tabpanel" aria-labelledby="tab-domicilios">
+        <h2 class="section__title">Pide tu cafecito a domicilio</h2>
+        <p class="section__lead">
+          Diligencia tus datos y te confirmamos el pedido por WhatsApp o llamada.
+          Evocation Coffe es 100% café colombiano, recién molido para cada preparación.
+        </p>
+
+        <form class="order-form" action="#" method="post">
+          <fieldset class="order-form__block">
+            <legend>Datos del cliente</legend>
+            <div class="grid-2">
+              <label>Nombre
+                <input type="text" name="nombre" placeholder="Tu nombre" required aria-required="true"/>
+              </label>
+              <label>Teléfono
+                <input type="tel" name="telefono" placeholder="300 000 0000" required aria-required="true"/>
+              </label>
+            </div>
+            <label>Correo (opcional)
+              <input type="email" name="correo" placeholder="tu@correo.com"/>
+            </label>
+          </fieldset>
+
+          <fieldset class="order-form__block">
+            <legend>Tu pedido</legend>
+            <div class="grid-3">
+              <label>Producto
+                <select name="producto" required aria-required="true">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Café Honey Tradicional 250g</option>
+                  <option>Café Honey Gourmet 250g</option>
+                  <option>Americano 12oz</option>
+                  <option>Latte Vainilla 12oz</option>
+                  <option>Cold Brew 12oz</option>
+                  <option>Capuchino 12oz</option>
+                </select>
+              </label>
+              <label>Cantidad
+                <input type="number" name="cantidad" min="1" value="1" required aria-required="true"/>
+              </label>
+              <label>Modo
+                <select name="modo" required aria-required="true">
+                  <option value="domicilio">Domicilio</option>
+                  <option value="recoger">Recoger en tienda</option>
+                </select>
+              </label>
+            </div>
+            <label>Dirección (si es domicilio)
+              <input type="text" name="direccion" placeholder="Cra. 6b #32-28, Bogotá" />
+            </label>
+            <label>Notas
+              <textarea name="notas" rows="3" placeholder="Sin azúcar, leche deslactosada, hora aproximada, etc."></textarea>
+            </label>
+          </fieldset>
+
+          <div class="order-form__actions">
+            <button class="btn btn-primary" type="submit">Confirmar pedido</button>
+            <button class="btn btn-secondary" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tab-panel" [hidden]="activeTab !== 'promociones'" id="panel-promociones" role="tabpanel" aria-labelledby="tab-promociones">
+        <h2 class="section__title">Promociones del día</h2>
+        <p class="section__lead">
+          Pregunta por la disponibilidad de cada promo al momento de hacer tu pedido.
+        </p>
+
+        <div class="cards">
+          <article class="card promo">
+            <div class="card__img card__img--badge" aria-hidden="true">2×1</div>
+            <div class="card__body">
+              <h3>2×1 en Americanos</h3>
+              <p>Lunes a viernes de 7:00 a 9:00 a.m. Ideal para empezar el día con buen café.</p>
+              <div class="price-row">
+                <span class="price">$6.500 c/u</span>
+                <a class="btn btn-accent" href="#tabs" data-tab="domicilios">Pedir ahora</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card promo">
+            <div class="card__img" aria-hidden="true">HONEY</div>
+            <div class="card__body">
+              <h3>Kit Café Honey Tradicional</h3>
+              <p>Café Honey Tradicional 250g + bebida caliente a elección.</p>
+              <div class="price-row">
+                <span class="price">$28.900</span>
+                <a class="btn btn-accent" href="#tabs" data-tab="domicilios">Armar mi kit</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card promo">
+            <div class="card__img" aria-hidden="true">GOURMET</div>
+            <div class="card__body">
+              <h3>Honey Gourmet + Galleta</h3>
+              <p>Latte de café Honey Gourmet acompañado de galleta artesanal. Promo de 3:00 a 6:00 p.m.</p>
+              <div class="price-row">
+                <span class="price">$11.900</span>
+                <a class="btn btn-accent" href="#tabs" data-tab="domicilios">Lo quiero</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-panel" [hidden]="activeTab !== 'historia'" id="panel-historia" role="tabpanel" aria-labelledby="tab-historia">
+        <h2 class="section__title">Quiénes somos</h2>
+        <div class="history">
+          <p>
+            <strong>Evocation Coffe</strong> nació como una pequeña tienda–cafetería de barrio,
+            pensada para que cada taza de café despertara recuerdos, conversaciones y buenos momentos.
+          </p>
+          <p>
+            Trabajamos con café 100% colombiano, seleccionando granos de origen y procesos como
+            <strong>Honey</strong>, que resaltan la dulzura natural del grano. Nuestro lema lo resume:
+            <em>“Café Honey: evoca la dulzura, vive el momento”.</em>
+          </p>
+          <p>
+            Más que vender café, buscamos acompañar la rutina de nuestro barrio:
+            el cafecito antes del trabajo, el mercado rápido para la casa, la charla corta en la barra.
+            Aquí cada sorbo inspira y cada visita suma a la historia de Evocation Coffe.
+          </p>
+        </div>
+      </div>
+
+      <div class="tab-panel" [hidden]="activeTab !== 'ubicacion'" id="panel-ubicacion" role="tabpanel" aria-labelledby="tab-ubicacion">
+        <h2 class="section__title">¿Dónde estamos?</h2>
+        <p class="section__lead">Cra. 6b #32-28, Bogotá.</p>
+        <div class="map-wrapper">
+          <iframe class="map" title="Mapa Evocation Coffe" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Cra.+6b+%2332-28,+Bogot%C3%A1&output=embed"></iframe>
+        </div>
+      </div>
+
+      <div class="tab-panel" [hidden]="activeTab !== 'contacto'" id="panel-contacto" role="tabpanel" aria-labelledby="tab-contacto">
+        <h2 class="section__title">Hablemos</h2>
+        <p class="section__lead">
+          Escríbenos para pedidos especiales, eventos, alianzas o comentarios sobre tu experiencia en la tienda.
+        </p>
+
+        <div class="contact">
+          <aside class="contact__qr">
+            <div class="contact__qr-card">
+              <img
+                src="img/qr-code.png"
+                alt="Código QR de contacto de Evocation Coffe"
+                loading="lazy">
+              <p>Escanea el QR para escribirnos directamente por WhatsApp.</p>
+            </div>
+          </aside>
+          
+          <form class="contact-form" action="#" method="post">
+            <div class="grid-2">
+              <label>Nombre
+                <input type="text" placeholder="Tu nombre" required aria-required="true"/>
+              </label>
+              <label>Correo
+                <input type="email" placeholder="tu@correo.com" required aria-required="true"/>
+              </label>
+            </div>
+            <label>Mensaje
+              <textarea rows="4" placeholder="¿Cómo podemos ayudarte?"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+          </form>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

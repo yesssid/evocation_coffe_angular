@@ -1,0 +1,7 @@
+<app-header (tabSelect)="products.selectTab($event)"></app-header>
+<main>
+  <app-hero (tabSelect)="products.selectTab($event)"></app-hero>
+  <app-products #products></app-products>
+</main>
+<app-footer></app-footer>
+<router-outlet />

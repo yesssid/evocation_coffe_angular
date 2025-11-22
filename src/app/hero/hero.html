@@ -1,0 +1,27 @@
+<section id="hero" class="hero section" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__badge">{{ badge }}</p>
+      <h1 id="hero-title">{{ title }}</h1>
+      <p class="hero__tagline">{{ tagline }}</p>
+      <p class="hero__text">{{ text }}</p>
+
+      <div class="hero__actions">
+        <a (click)="tabSelect.emit('domicilios')" href="#tabs" class="btn btn-accent">{{ primaryActionText }}</a>
+        <a (click)="tabSelect.emit('promociones')" href="#tabs" class="btn btn-ghost">{{ secondaryActionText }}</a>
+      </div>
+    </div>
+
+    <div class="hero__img" aria-hidden="true">
+      <picture>
+        <source srcset="img/evo_coffe.png" type="image/png">
+        <img
+          src="img/evo_coffe.png"
+          alt="Logotipo y mascota oficial de Evocation Coffe: grano de café sonriente saludando."
+          loading="lazy"
+          width="640"
+          height="420">
+      </picture>
+    </div>
+  </div>
+</section>
